@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>应援留言｜HINA ARCHIVE</title>
+  <meta name="description" content="给空崎日奈写一条应援留言。带前端验证的静态留言板演示，不会上传任何数据。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="日奈档案首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>HINA ARCHIVE</strong>
+          <small>空崎日奈角色资讯站</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="story.html">故事背景</a></li>
+          <li><a href="gallery.html">日奈图库</a></li>
+          <li><a class="is-active" href="message.html" aria-current="page">应援留言</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 页面横幅 -->
+    <section class="page-hero message-page" aria-labelledby="page-title">
+      <div class="container page-hero-inner reveal">
+        <p class="eyebrow eyebrow-light">MESSAGE BOARD · 应援留言</p>
+        <h1 id="page-title">写下一句，<br>给委员长的应援</h1>
+        <p>填好下面的表单，你的留言会出现在应援墙上。别担心，这是一次纯前端演示，不会上传任何数据。</p>
+      </div>
+      <div class="message-hero-chibis" aria-hidden="true">
+        <img class="hero-chibi hero-chibi-1" src="images/hina-chibi-go.png" width="310" height="310" loading="lazy" alt="">
+        <img class="hero-chibi hero-chibi-2" src="images/hina-chibi-hmph.png" width="310" height="310" loading="lazy" alt="">
+      </div>
+    </section>
+
+    <section class="section message-section" aria-labelledby="form-title">
+      <div class="container">
+        <div class="message-layout">
+          <!-- 留言表单 -->
+          <div class="form-card reveal">
+            <div class="form-head">
+              <p class="eyebrow">MESSAGE FORM</p>
+              <h2 class="section-title" id="form-title">应援留言表</h2>
+              <p>带 <span class="required" aria-hidden="true">*</span> 的项目为必填。提交时会用 JavaScript 进行检查，全部通过后留言才会出现在应援墙上。</p>
+            </div>
+
+            <div class="form-success" id="form-success" role="status" hidden>
+              <strong>✓ 应援已送达！</strong>
+              <span>留言已验证，并添加到应援墙。本站为纯静态演示，数据不会被上传或保存。</span>
+            </div>
+
+            <form id="message-form" novalidate aria-labelledby="form-title">
+              <div class="field" data-field="nickname">
+                <label for="nickname">你的称呼 <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="nickname" name="nickname" maxlength="12" autocomplete="nickname"
+                       placeholder="例如：夏莱的值班老师" aria-required="true" aria-describedby="nickname-error">
+                <p class="field-hint">2–12 个字符，可以使用化名。</p>
+                <p class="field-error" id="nickname-error" aria-live="polite"></p>
+              </div>
+
+              <fieldset class="field" data-field="identity">
+                <legend>你的身份 <span class="required" aria-hidden="true">*</span></legend>
+                <div class="choice-row">
+                  <label class="choice">
+                    <input type="radio" name="identity" value="老师" aria-required="true">
+                    <span>老师</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="identity" value="格黑娜学生" aria-required="true">
+                    <span>格黑娜学生</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="identity" value="路过的访客" aria-required="true">
+                    <span>路过的访客</span>
+                  </label>
+                </div>
+                <p class="field-error" id="identity-error" aria-live="polite"></p>
+              </fieldset>
+
+              <div class="field" data-field="favorite">
+                <label for="favorite">最喜欢的形态 <span class="required" aria-hidden="true">*</span></label>
+                <select id="favorite" name="favorite" aria-required="true" aria-describedby="favorite-error">
+                  <option value="">请选择……</option>
+                  <option value="通常形态">通常形态 · 风纪委员长</option>
+                  <option value="礼服形态">礼服形态 · 星夜礼服</option>
+                  <option value="泳装形态">泳装形态 · 海边的假期</option>
+                  <option value="Q版形态">Q版形态 · 小剧场</option>
+                </select>
+                <p class="field-error" id="favorite-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field" data-field="message">
+                <div class="label-row">
+                  <label for="message">应援留言 <span class="required" aria-hidden="true">*</span></label>
+                  <span class="char-counter"><span id="char-count">0</span>/200</span>
+                </div>
+                <textarea id="message" name="message" rows="5" maxlength="200"
+                          placeholder="想对委员长说些什么呢？" aria-required="true" aria-describedby="message-error"></textarea>
+                <p class="field-hint">10–200 个字符。请保持友善，不要填写个人隐私信息。</p>
+                <p class="field-error" id="message-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field field-agree" data-field="agree">
+                <label class="check-label">
+                  <input type="checkbox" id="agree" name="agree" aria-required="true">
+                  <span>我确认这是一条友善的应援留言，并了解本站为纯静态学习作品，不会上传数据。</span>
+                </label>
+                <p class="field-error" id="agree-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">送出应援 <span aria-hidden="true">→</span></button>
+                <button class="btn btn-reset" type="reset">清空重写</button>
+              </div>
+              <p class="form-tip"><span aria-hidden="true">✦</span> 本表单只在前端进行验证与展示，不会向任何服务器发送内容。</p>
+            </form>
+          </div>
+
+          <!-- 应援墙 -->
+          <aside class="message-side reveal" aria-labelledby="wall-title">
+            <div class="wall-head">
+              <div>
+                <p class="eyebrow">FAN WALL</p>
+                <h2 class="section-title" id="wall-title">应援墙</h2>
+              </div>
+              <span class="wall-badge">示例留言 · 静态演示</span>
+            </div>
+
+            <div class="message-wall" id="message-wall" aria-live="polite">
+              <article class="message-card">
+                <header class="message-head">
+                  <span class="message-avatar" aria-hidden="true">老</span>
+                  <div class="message-person">
+                    <h3>夏莱的值班老师 <span class="role-chip">老师</span></h3>
+                    <p>示例留言 · 来自应援墙</p>
+                  </div>
+                </header>
+                <p class="message-text">委员长，今天也辛苦了。偶尔把“真麻烦”放下，去喝杯热茶、好好睡一觉吧。无论穿哪一套衣服，你都是格黑娜最可靠的委员长。</p>
+                <div class="message-foot">
+                  <span class="message-tag"># 礼服形态</span>
+                  <span>示例</span>
+                </div>
+              </article>
+
+              <article class="message-card">
+                <header class="message-head">
+                  <span class="message-avatar" aria-hidden="true">后</span>
+                  <div class="message-person">
+                    <h3>风纪委员会的后辈 <span class="role-chip">格黑娜学生</span></h3>
+                    <p>示例留言 · 来自应援墙</p>
+                  </div>
+                </header>
+                <p class="message-text">第一次看到委员长在战场上指挥的样子，真的又帅又安心！我会努力不给你添麻烦的……大概。</p>
+                <div class="message-foot">
+                  <span class="message-tag"># 通常形态</span>
+                  <span>示例</span>
+                </div>
+              </article>
+
+              <article class="message-card">
+                <header class="message-head">
+                  <span class="message-avatar" aria-hidden="true">海</span>
+                  <div class="message-person">
+                    <h3>路过的海风 <span class="role-chip">路过的访客</span></h3>
+                    <p>示例留言 · 来自应援墙</p>
+                  </div>
+                </header>
+                <p class="message-text">那个夏天的日奈委员长，终于露出了属于十七岁少女的笑容。希望你以后也能拥有更多这样的假期。</p>
+                <div class="message-foot">
+                  <span class="message-tag"># 泳装形态</span>
+                  <span>示例</span>
+                </div>
+              </article>
+
+              <article class="message-card">
+                <header class="message-head">
+                  <span class="message-avatar" aria-hidden="true">观</span>
+                  <div class="message-person">
+                    <h3>小剧场常驻观众 <span class="role-chip">路过的访客</span></h3>
+                    <p>示例留言 · 来自应援墙</p>
+                  </div>
+                </header>
+                <p class="message-text">ふん……只用一个语气词就能让人反复看十遍，这就是 Q 版日奈的威力吗？</p>
+                <div class="message-foot">
+                  <span class="message-tag"># Q版形态</span>
+                  <span>示例</span>
+                </div>
+              </article>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="回到日奈档案首页">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <strong>HINA ARCHIVE</strong>
+            <small>空崎日奈角色资讯站</small>
+          </span>
+        </a>
+        <p>一个用 HTML5、CSS3 和简单 JavaScript 搭建的非商业角色应援站。希望每一个喜欢日奈的人，都能在这里找到一点小小的快乐。</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>快速导航</h3>
+        <ul class="footer-nav">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="story.html">故事背景</a></li>
+          <li><a href="gallery.html">日奈图库</a></li>
+          <li><a href="message.html">应援留言</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>素材与声明</h3>
+        <p>本站为非商业学习作品，与 NEXON Games、Yostar、bilibili 无关。角色与图片版权归原作者所有。图片素材来自 SchaleDB、Blue Archive 官方 Fankit 与碧蓝档案 BWIKI，仅用于学习与展示。</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 HINA ARCHIVE</span>
+      <span>Made with HTML5 · CSS3 · JavaScript</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="回到页面顶部">↑</button>
+
+  <script src="js/common.js"></script>
+  <script src="js/message.js"></script>
+</body>
+</html>

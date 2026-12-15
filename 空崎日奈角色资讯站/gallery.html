@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日奈图库｜HINA ARCHIVE</title>
+  <meta name="description" content="空崎日奈图库：默认立绘、礼服、泳装、官方夏日插画、日常回忆与Q版表情，支持分类筛选和放大查看。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="日奈档案首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>HINA ARCHIVE</strong>
+          <small>空崎日奈角色资讯站</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="story.html">故事背景</a></li>
+          <li><a class="is-active" href="gallery.html" aria-current="page">日奈图库</a></li>
+          <li><a href="message.html">应援留言</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 页面横幅 -->
+    <section class="page-hero gallery-page" aria-labelledby="page-title">
+      <div class="container page-hero-inner reveal">
+        <p class="eyebrow eyebrow-light">GALLERY · 日奈图库</p>
+        <h1 id="page-title">把每一面的日奈，<br>都好好收藏</h1>
+        <p>默认立绘、星夜礼服、夏日泳装、官方插画与 Q 版表情。点击任意图片可以放大查看，键盘 ← → 也能切换。</p>
+      </div>
+    </section>
+
+    <section class="section gallery-section" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">HINA GALLERY</p>
+          <h2 class="section-title" id="gallery-title">日奈的十张收藏</h2>
+          <p class="section-lead">用分类按钮筛选想看的图片；点击图片进入大图模式，按 Esc 或点击空白处即可关闭。</p>
+        </div>
+
+        <!-- 分类筛选 -->
+        <div class="gallery-toolbar reveal">
+          <div class="filter-group" role="group" aria-label="图片分类筛选">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="filter-btn" type="button" data-filter="portrait" aria-pressed="false">立绘</button>
+            <button class="filter-btn" type="button" data-filter="dress" aria-pressed="false">礼服</button>
+            <button class="filter-btn" type="button" data-filter="swimsuit" aria-pressed="false">泳装</button>
+            <button class="filter-btn" type="button" data-filter="official" aria-pressed="false">官方插画</button>
+            <button class="filter-btn" type="button" data-filter="daily" aria-pressed="false">日常</button>
+            <button class="filter-btn" type="button" data-filter="chibi" aria-pressed="false">Q版</button>
+          </div>
+          <p class="gallery-count" id="gallery-count" aria-live="polite">共 10 张图片</p>
+        </div>
+
+        <!-- 图片列表 -->
+        <div class="gallery-grid" id="gallery-grid">
+          <figure class="gallery-card reveal" data-category="portrait"
+                  data-title="风纪委员长，参上"
+                  data-desc="黑色制服、风纪袖章与机枪“终幕：毁灭者”。这是格黑娜最令人安心的背影。"
+                  data-full="images/hina-portrait.webp">
+            <button class="gallery-open tone-dark" type="button" aria-label="放大查看：风纪委员长，参上">
+              <img src="images/hina-portrait.webp" width="1400" height="927" loading="lazy" alt="空崎日奈手持机枪的默认立绘">
+            </button>
+            <figcaption class="gallery-meta">
+              <span class="gallery-tag">立绘</span>
+              <h3>风纪委员长，参上</h3>
+              <p>默认立绘 · 格黑娜学园风纪委员会</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal" data-category="official"
+                  data-title="日奈委员长的暑假"
+                  data-desc="官方 Fankit 活动贺图。蓝天、白云与一只旧旧的游泳圈，记录了委员长难得的假期。"
+                  data-full="images/hina-summer.jpg">
+            <button class="gallery-open tone-photo" type="button" aria-label="放大查看：日奈委员长的暑假">
+              <img src="images/hina-summer.jpg" width="1920" height="1080" loading="lazy" alt="日奈穿着泳装靠在游泳圈上，头顶是晴朗的蓝天">
+            </button>
+            <figcaption class="gallery-meta">
+              <span class="gallery-tag">官方插画</span>
+              <h3>日奈委员长的暑假</h3>
+              <p>官方活动贺图 · 画师：にじはしそら</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal" data-category="dress"
+                  data-title="星夜礼服"
+                  data-desc="格黑娜晚会上的特别装扮。星点坠入裙摆，也照亮了她不常示人的一面。"
+                  data-full="images/hina-dress.webp">
+            <button class="gallery-open tone-dark" type="button" aria-label="放大查看：星夜礼服">
+              <img src="images/hina-dress.webp" width="968" height="1292" loading="lazy" alt="日奈穿着缀满星光的礼服立绘">
+            </button>
+            <figcaption class="gallery-meta">
+              <span class="gallery-tag">礼服</span>
+              <h3>星夜礼服</h3>
+              <p>礼服日奈 · 星夜般的晚会</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal" data-category="chibi"
+                  data-title="Q版 · 哼"
+                  data-desc="“ふん……”——抱臂、侧目、轻哼一声。委员长的小情绪，全都写在这张脸上。"
+                  data-full="images/hina-chibi-hmph.png">
+            <button class="gallery-open tone-light" type="button" aria-label="放大查看：Q版日奈哼声表情">
+              <img src="images/hina-chibi-hmph.png" width="310" height="310" loading="lazy" alt="Q版日奈抱臂轻哼的表情">
+            </button>
+            <figcaption class="gallery-meta">
+              <span class="gallery-tag">Q版</span>
+              <h3>Q版 · 哼</h3>
+              <p>官方 Fankit 社团表情</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal" data-category="portrait"
+                  data-title="目光"
+                  data-desc="她看向这里的时候，紫色的眼睛里映着光，也映着格黑娜的日常。"
+                  data-full="images/hina-closeup.webp">
+            <button class="gallery-open tone-dark" type="button" aria-label="放大查看：目光">
+              <img src="images/hina-closeup.webp" width="200" height="226" loading="lazy" alt="日奈半身特写，紫色眼眸注视前方">
+            </button>
+            <figcaption class="gallery-meta">
+              <span class="gallery-tag">立绘</span>
+              <h3>目光</h3>
+              <p>通常形态 · 半身特写</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal" data-category="swimsuit"
+                  data-title="海边的委员长"
+                  data-desc="泳装、游泳圈，还有藏不住的害羞。即使是夏天，她也没有忘记风纪委员长的责任。"
+                  data-full="images/hina-swimsuit.webp">
+            <button class="gallery-open tone-dark" type="button" aria-label="放大查看：海边的委员长">
+              <img src="images/hina-swimsuit.webp" width="687" height="1128" loading="lazy" alt="日奈穿着泳装、抱着游泳圈的立绘">
+            </button>
+            <figcaption class="gallery-meta">
+              <span class="gallery-tag">泳装</span>
+              <h3>海边的委员长</h3>
+              <p>泳装日奈 · 夏日假期</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal" data-category="daily"
+                  data-title="休息日的午后"
+                  data-desc="阳光落在窗边，她难得什么都不用想。睡觉和休息，是委员长最重要的“兴趣”。"
+                  data-full="images/hina-lobby.jpg">
+            <button class="gallery-open tone-photo" type="button" aria-label="放大查看：休息日的午后">
+              <img src="images/hina-lobby.jpg" width="1280" height="960" loading="lazy" alt="午后的窗边，日奈侧躺着闭目休息">
+            </button>
+            <figcaption class="gallery-meta">
+              <span class="gallery-tag">日常</span>
+              <h3>休息日的午后</h3>
+              <p>回忆大厅 · 难得安静的时光</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal" data-category="chibi"
+                  data-title="Q版 · 出发"
+                  data-desc="“行こう。”——手套戴好，眼神一凛。委员长要出发去处理麻烦了。"
+                  data-full="images/hina-chibi-go.png">
+            <button class="gallery-open tone-light" type="button" aria-label="放大查看：Q版日奈出发表情">
+              <img src="images/hina-chibi-go.png" width="310" height="310" loading="lazy" alt="Q版日奈认真准备出发的表情">
+            </button>
+            <figcaption class="gallery-meta">
+              <span class="gallery-tag">Q版</span>
+              <h3>Q版 · 出发</h3>
+              <p>官方 Fankit 社团表情</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal" data-category="dress"
+                  data-title="礼服侧影"
+                  data-desc="收起了锋芒的委员长，在灯下显得格外安静。"
+                  data-full="images/hina-dress-closeup.webp">
+            <button class="gallery-open tone-dark" type="button" aria-label="放大查看：礼服侧影">
+              <img src="images/hina-dress-closeup.webp" width="200" height="226" loading="lazy" alt="日奈礼服形态的半身特写">
+            </button>
+            <figcaption class="gallery-meta">
+              <span class="gallery-tag">礼服</span>
+              <h3>礼服侧影</h3>
+              <p>礼服形态 · 半身特写</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal" data-category="swimsuit"
+                  data-title="夏日晴空"
+                  data-desc="海风吹起白色的长发，晴朗的天气和她的表情一样，带着一点点不习惯的可爱。"
+                  data-full="images/hina-swimsuit-closeup.webp">
+            <button class="gallery-open tone-dark" type="button" aria-label="放大查看：夏日晴空">
+              <img src="images/hina-swimsuit-closeup.webp" width="200" height="226" loading="lazy" alt="日奈泳装形态的半身特写，背景是蓝天">
+            </button>
+            <figcaption class="gallery-meta">
+              <span class="gallery-tag">泳装</span>
+              <h3>夏日晴空</h3>
+              <p>泳装形态 · 半身特写</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="gallery-note reveal">图片版权归 NEXON Games / Yostar 及原作者所有，本站仅作非商业学习展示。Q 版表情来自《蔚蓝档案》官方 Fankit。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 大图预览弹层 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览" hidden>
+    <button class="lightbox-close" type="button" aria-label="关闭大图">&times;</button>
+    <button class="lightbox-arrow lightbox-prev" type="button" aria-label="上一张">&lsaquo;</button>
+    <figure class="lightbox-inner">
+      <img id="lightbox-image" alt="">
+      <figcaption class="lightbox-caption">
+        <span class="lightbox-count" id="lightbox-count"></span>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </figcaption>
+    </figure>
+    <button class="lightbox-arrow lightbox-next" type="button" aria-label="下一张">&rsaquo;</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="回到日奈档案首页">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <strong>HINA ARCHIVE</strong>
+            <small>空崎日奈角色资讯站</small>
+          </span>
+        </a>
+        <p>一个用 HTML5、CSS3 和简单 JavaScript 搭建的非商业角色应援站。希望每一个喜欢日奈的人，都能在这里找到一点小小的快乐。</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>快速导航</h3>
+        <ul class="footer-nav">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="story.html">故事背景</a></li>
+          <li><a href="gallery.html">日奈图库</a></li>
+          <li><a href="message.html">应援留言</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>素材与声明</h3>
+        <p>本站为非商业学习作品，与 NEXON Games、Yostar、bilibili 无关。角色与图片版权归原作者所有。图片素材来自 SchaleDB、Blue Archive 官方 Fankit 与碧蓝档案 BWIKI，仅用于学习与展示。</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 HINA ARCHIVE</span>
+      <span>Made with HTML5 · CSS3 · JavaScript</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="回到页面顶部">↑</button>
+
+  <script src="js/common.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>
