@@ -37,10 +37,10 @@
           </ul>
         </nav>
 
-        <!-- 右上角音乐开关：仅保留开场语音与 Midnight Trip，点击图标暂停或继续 -->
+        <!-- 右上角音乐开关：默认静音，点击图标开启 / 暂停（首页首次播放开场语音，随后循环 Midnight Trip） -->
         <div class="bgm-player" id="bgmPlayer">
           <audio id="bgmAudio" src="audio/bgm/midnight-trip.mp3" loop preload="auto"></audio>
-          <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="true" aria-label="关闭背景音乐" title="背景音乐：Midnight Trip">
+          <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="false" aria-label="开启背景音乐" title="开启背景音乐：Midnight Trip（点击播放 / 暂停）">
             <svg class="bgm-note" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v10.6a4 4 0 1 0 2 3.4V7h4V3h-6Z"/></svg>
             <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>
           </button>
@@ -188,7 +188,7 @@
               <span class="pose-tag">01 · 日常</span>
               <h3>风纪委员长</h3>
               <p>黑色制服、鲜红袖章，还有从不离手的机枪“终幕：毁灭者”。这是她最令人安心的背影。</p>
-              <a class="text-link" href="gallery.html">查看大图 <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="gallery.html?photo=hina-portrait">查看大图 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
@@ -200,7 +200,7 @@
               <span class="pose-tag">02 · 礼服</span>
               <h3>星夜礼服</h3>
               <p>在格黑娜的晚会上，她换上如星空般的礼服。收起了枪，也收起了几分平日里的锋芒。</p>
-              <a class="text-link" href="gallery.html">查看大图 <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="gallery.html?photo=hina-dress">查看大图 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
@@ -212,7 +212,7 @@
               <span class="pose-tag">03 · 盛夏</span>
               <h3>海边的假期</h3>
               <p>被同伴们“安排”的海边假期。即使是泳装，她也没有忘记委员长的责任。</p>
-              <a class="text-link" href="gallery.html">查看大图 <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="gallery.html?photo=hina-hero-swimsuit">查看大图 <span aria-hidden="true">→</span></a>
             </div>
           </article>
         </div>
@@ -226,12 +226,12 @@
           <p class="eyebrow">官方夏日插画</p>
           <h2 class="section-title" id="summer-title">那个夏天，<br>委员长难得放了个假</h2>
           <p>在风纪委员会同伴们的安排下，日奈被带到海边，迎来了一次难得的休假。蓝天、白云和一只旧旧的游泳圈，记录下了她少见的轻松神情。</p>
-          <p class="small-note">插画来源：《蔚蓝档案》官方 Fankit 活动贺图「ヒナ委員長のなつやすみっ！」</p>
+          <p class="small-note">插画来源：《蔚蓝档案》官方 Fankit 活动贺图「ヒナ委員長のなつやすみっ！」　｜　画师：<a href="https://x.com/sola_no_crayon" target="_blank" rel="noopener noreferrer">にじはしそら（@sola_no_crayon）</a></p>
           <a class="btn btn-dark" href="story.html#summer">阅读这段故事 <span aria-hidden="true">→</span></a>
         </div>
         <figure class="summer-art">
           <img src="images/hina-summer.jpg" width="1920" height="1080" loading="lazy" alt="日奈穿着泳装靠在游泳圈上，头顶是晴朗的蓝天">
-          <figcaption>日奈委员长的暑假 · 官方贺图</figcaption>
+          <figcaption>日奈委员长的暑假 · 官方贺图（にじはしそら）</figcaption>
         </figure>
       </div>
     </section>
@@ -251,6 +251,7 @@
             <figcaption>
               <h3>出发！</h3>
               <p>“行こう。”手套戴好，委员长要去处理麻烦了。</p>
+              <p class="credit-line">画师：<a href="https://x.com/sola_no_crayon" target="_blank" rel="noopener noreferrer">にじはしそら（@sola_no_crayon）</a> · 官方 Fankit</p>
             </figcaption>
           </figure>
           <figure class="chibi-card">
@@ -258,6 +259,7 @@
             <figcaption>
               <h3>猫耳小恶魔</h3>
               <p>兽耳、尾巴和一副没睡醒的表情，看起来有点难哄。</p>
+              <p class="credit-line">作者与出处待核实（网络公开分享）</p>
             </figcaption>
           </figure>
         </div>
@@ -275,7 +277,7 @@
 
         <div class="mosaic-grid">
           <figure class="mosaic-card">
-            <a href="gallery.html">
+            <a href="gallery.html?photo=hina-rose">
               <img src="images/hina-rose.jpg" width="1259" height="1803" loading="lazy" alt="日奈盘起白发，穿黑色露肩礼服，怀抱红玫瑰花束">
             </a>
             <figcaption>
@@ -285,7 +287,7 @@
           </figure>
 
           <figure class="mosaic-card mosaic-wide">
-            <a href="gallery.html">
+            <a href="gallery.html?photo=hina-sunset">
               <img src="images/hina-sunset.jpg" width="1080" height="611" loading="lazy" alt="夕阳下，白发紫瞳的日奈侧脸望向远方，发间别着白色花饰">
             </a>
             <figcaption>
@@ -295,17 +297,17 @@
           </figure>
 
           <figure class="mosaic-card mosaic-wide">
-            <a href="gallery.html">
+            <a href="gallery.html?photo=hina-battle">
               <img src="images/hina-battle.jpg" width="1920" height="1178" loading="lazy" alt="日奈在战斗中持枪俯身，头顶紫色光环，身后有风纪袖章">
             </a>
             <figcaption>
               <strong>战场上的委员长</strong>
-              <span>动画截图</span>
+              <span>同人插画</span>
             </figcaption>
           </figure>
 
           <figure class="mosaic-card">
-            <a href="gallery.html">
+            <a href="gallery.html?photo=hina-gift">
               <img src="images/hina-gift.jpg" width="900" height="1580" loading="lazy" alt="日奈在彩带中抱着鱼形图案的礼盒和一束红玫瑰">
             </a>
             <figcaption>
@@ -315,7 +317,7 @@
           </figure>
 
           <figure class="mosaic-card mosaic-wide">
-            <a href="gallery.html">
+            <a href="gallery.html?photo=hina-camera">
               <img src="images/hina-camera.jpg" width="1920" height="1440" loading="lazy" alt="日奈趴在粉色白点的靠垫上，抬眼看向镜头，画面带有摄像机取景框">
             </a>
             <figcaption>
@@ -325,7 +327,7 @@
           </figure>
 
           <figure class="mosaic-card">
-            <a href="gallery.html">
+            <a href="gallery.html?photo=hina-pajama">
               <img src="images/hina-pajama.jpg" width="1130" height="1920" loading="lazy" alt="日奈穿粉色白点睡衣坐在窗边，长发垂落，表情放松">
             </a>
             <figcaption>
@@ -335,7 +337,7 @@
           </figure>
 
           <figure class="mosaic-card">
-            <a href="gallery.html">
+            <a href="gallery.html?photo=hina-wine">
               <img src="images/hina-wine.jpg" width="1080" height="1756" loading="lazy" alt="日奈穿紫色露背礼服，回头举着一杯红酒">
             </a>
             <figcaption>
@@ -345,7 +347,7 @@
           </figure>
 
           <figure class="mosaic-card">
-            <a href="gallery.html">
+            <a href="gallery.html?photo=hina-sakura">
               <img src="images/hina-sakura.jpg" width="1356" height="1920" loading="lazy" alt="日奈穿白蓝裙站在樱花树下，闭眼微笑，手里提着浅绿色小包">
             </a>
             <figcaption>
@@ -420,7 +422,7 @@
 
       <div class="footer-col">
         <h3>素材与声明</h3>
-        <p>本站为非商业学习作品，与 NEXON Games、Yostar、bilibili 等官方及发行方无关。角色、图片与音乐版权归原作者所有。图片素材来自 SchaleDB、Blue Archive 官方 Fankit、碧蓝档案 BWIKI 以及网络公开的日奈插画；音乐来自《蔚蓝档案》官方原声，仅用于学习与展示。</p>
+        <p>本站为非商业学习作品，与 NEXON Games、Yostar、bilibili 等官方及发行方无关。角色、图片与音乐版权归原作者所有。官方立绘与 CG 来自 SchaleDB、Blue Archive 官方 Fankit 与碧蓝档案 BWIKI；同人插画版权归各画师所有，署名为网络检索结果，如有疏漏或错误欢迎指出。音乐来自《蔚蓝档案》官方原声，仅用于学习与展示。</p>
       </div>
     </div>
 
@@ -430,19 +432,9 @@
     </div>
   </footer>
 
-  <!-- 首屏立绘大图查看 -->
-  <dialog class="hero-lightbox" id="heroLightbox" aria-labelledby="heroLightboxTitle">
-    <div class="hero-lightbox-inner">
-      <button class="hero-lightbox-close" id="heroLightboxClose" type="button" aria-label="关闭大图" title="关闭">×</button>
-      <img class="hero-lightbox-img" id="heroLightboxImg" alt="">
-      <div class="hero-lightbox-caption">
-        <strong id="heroLightboxTitle"></strong>
-        <p id="heroLightboxDesc"></p>
-      </div>
-    </div>
-  </dialog>
 
   <a class="back-to-top" href="#top" aria-label="回到页面顶部">↑</a>
+  <script src="js/lightbox.js"></script>
   <script src="js/music-player.js"></script>
   <script src="js/hero-carousel.js"></script>
 </body>

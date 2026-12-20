@@ -1,8 +1,8 @@
 /* ==========================================================================
    HINA ARCHIVE · 日奈图库
-   - 渲染 21 张图片并支持分类筛选；
-   - 点击卡片打开原生 dialog 大图预览，支持上一张 / 下一张 / Esc / 方向键；
-   - 不依赖任何第三方库。
+   - 渲染 21 张图片、分类筛选、署名与出处链接；
+   - 支持 ?category= 分类 与 ?photo=图片ID 直达；
+   - 大图预览使用全站统一弹窗 js/lightbox.js（原生 dialog）。
    ========================================================================== */
 (function () {
   'use strict';
@@ -17,7 +17,10 @@
     "tag": "立绘",
     "title": "风纪委员长，参上",
     "desc": "默认立绘 · 格黑娜学园风纪委员会",
-    "caption": "黑色制服、风纪袖章与机枪“终幕：毁灭者”。这是格黑娜最令人安心的背影。"
+    "caption": "黑色制服、风纪袖章与机枪“终幕：毁灭者”。这是格黑娜最令人安心的背影。",
+    "id": "hina-portrait",
+    "credit": "© NEXON Games / Yostar · 官方立绘（角色设计：DoReMi）",
+    "creditUrl": null
   },
   {
     "category": "daily",
@@ -28,7 +31,10 @@
     "tag": "日常",
     "title": "黄昏的侧脸",
     "desc": "黄昏时刻",
-    "caption": "夕阳把天空染成粉紫色，她侧过脸，白色花饰和长发被晚风轻轻吹起。"
+    "caption": "夕阳把天空染成粉紫色，她侧过脸，白色花饰和长发被晚风轻轻吹起。",
+    "id": "hina-sunset",
+    "credit": "作者与出处待核实（网络公开分享）",
+    "creditUrl": null
   },
   {
     "category": "dress",
@@ -39,7 +45,10 @@
     "tag": "礼服",
     "title": "星夜礼服",
     "desc": "礼服日奈 · 星夜般的晚会",
-    "caption": "格黑娜晚会上的特别装扮。星点坠入裙摆，也照亮了她不常示人的一面。"
+    "caption": "格黑娜晚会上的特别装扮。星点坠入裙摆，也照亮了她不常示人的一面。",
+    "id": "hina-dress",
+    "credit": "© NEXON Games / Yostar · 官方礼服立绘",
+    "creditUrl": null
   },
   {
     "category": "daily",
@@ -50,7 +59,10 @@
     "tag": "日常",
     "title": "礼物",
     "desc": "同人插画 · 礼盒与玫瑰",
-    "caption": "抱着鱼形礼盒与红玫瑰的日奈，眉眼间带着一点不知所措的可爱。"
+    "caption": "抱着鱼形礼盒与红玫瑰的日奈，眉眼间带着一点不知所措的可爱。",
+    "id": "hina-gift",
+    "credit": "画师：meoyo（Pixiv）",
+    "creditUrl": "https://www.pixiv.net/artworks/116198114"
   },
   {
     "category": "official",
@@ -61,7 +73,10 @@
     "tag": "官方插画",
     "title": "日奈委员长的暑假",
     "desc": "官方活动贺图",
-    "caption": "官方 Fankit 活动贺图。蓝天、白云与一只旧旧的游泳圈，记录了委员长难得的假期。"
+    "caption": "官方 Fankit 活动贺图。蓝天、白云与一只旧旧的游泳圈，记录了委员长难得的假期。",
+    "id": "hina-summer",
+    "credit": "画师：にじはしそら（X：@sola_no_crayon）· 官方 Fankit",
+    "creditUrl": "https://x.com/sola_no_crayon"
   },
   {
     "category": "dress",
@@ -72,7 +87,10 @@
     "tag": "礼服",
     "title": "暗夜玫瑰",
     "desc": "礼服",
-    "caption": "黑色礼服、盘起的白发，与怀里的红玫瑰一起沉在夜色里。"
+    "caption": "黑色礼服、盘起的白发，与怀里的红玫瑰一起沉在夜色里。",
+    "id": "hina-rose",
+    "credit": "画师：ayahosiyuki（Pixiv）",
+    "creditUrl": "https://www.pixiv.net/artworks/129005918"
   },
   {
     "category": "dress",
@@ -83,7 +101,10 @@
     "tag": "礼服",
     "title": "礼服日奈",
     "desc": "礼服",
-    "caption": "紫色礼服衬着背影，她举着酒杯回头，像在晚会中途悄悄离席。"
+    "caption": "紫色礼服衬着背影，她举着酒杯回头，像在晚会中途悄悄离席。",
+    "id": "hina-wine",
+    "credit": "画师：ayahosiyuki（Pixiv）",
+    "creditUrl": "https://www.pixiv.net/artworks/141857440"
   },
   {
     "category": "daily",
@@ -94,7 +115,10 @@
     "tag": "日常",
     "title": "镜头里的赖床时刻",
     "desc": "休息日",
-    "caption": "趴在粉色白点的靠垫上，她抬起眼看向镜头，像被抓住了一次偷懒。"
+    "caption": "趴在粉色白点的靠垫上，她抬起眼看向镜头，像被抓住了一次偷懒。",
+    "id": "hina-camera",
+    "credit": "画师：deyui（X：@xdeyuix）",
+    "creditUrl": "https://twitter.com/xdeyuix/status/1844875627486200292"
   },
   {
     "category": "portrait",
@@ -105,7 +129,10 @@
     "tag": "立绘",
     "title": "紫电日奈",
     "desc": "同人插画",
-    "caption": "正面的凝视、金圆环发饰与黑手套，气场全开的委员长。"
+    "caption": "正面的凝视、金圆环发饰与黑手套，气场全开的委员长。",
+    "id": "hina-purple",
+    "credit": "作者与出处待核实（网络公开分享）",
+    "creditUrl": null
   },
   {
     "category": "swimsuit",
@@ -116,7 +143,10 @@
     "tag": "泳装",
     "title": "海边的委员长",
     "desc": "泳装日奈 · 夏日假期",
-    "caption": "泳装、游泳圈，还有藏不住的害羞。即使是夏天，她也没有忘记风纪委员长的责任。"
+    "caption": "泳装、游泳圈，还有藏不住的害羞。即使是夏天，她也没有忘记风纪委员长的责任。",
+    "id": "hina-hero-swimsuit",
+    "credit": "© NEXON Games / Yostar · 官方泳装立绘",
+    "creditUrl": null
   },
   {
     "category": "daily",
@@ -127,7 +157,10 @@
     "tag": "日常",
     "title": "委员长的办公桌",
     "desc": "日常",
-    "caption": "托腮坐在文件前，头顶的光环与身后的角，是格黑娜最熟悉的风景。"
+    "caption": "托腮坐在文件前，头顶的光环与身后的角，是格黑娜最熟悉的风景。",
+    "id": "hina-desk",
+    "credit": "© NEXON Games / Yostar · 国服半周年官方插画",
+    "creditUrl": null
   },
   {
     "category": "daily",
@@ -138,7 +171,10 @@
     "tag": "日常",
     "title": "休息日的午后",
     "desc": "回忆大厅 · 难得安静的时光",
-    "caption": "阳光落在窗边，她难得什么都不用想。睡觉和休息，是委员长最重要的“兴趣”。"
+    "caption": "阳光落在窗边，她难得什么都不用想。睡觉和休息，是委员长最重要的“兴趣”。",
+    "id": "hina-lobby",
+    "credit": "© NEXON Games / Yostar · 回忆大厅官方 CG",
+    "creditUrl": null
   },
   {
     "category": "dress",
@@ -149,7 +185,10 @@
     "tag": "礼服",
     "title": "礼服双人",
     "desc": "同人插画",
-    "caption": "两位穿紫色礼服的日奈同框，气泡与彩带把画面填得很满。"
+    "caption": "两位穿紫色礼服的日奈同框，气泡与彩带把画面填得很满。",
+    "id": "hina-duo",
+    "credit": "画师：kobayashi_yoshitaka（Pixiv）",
+    "creditUrl": "https://www.pixiv.net/artworks/121366487"
   },
   {
     "category": "chibi",
@@ -160,7 +199,10 @@
     "tag": "Q版",
     "title": "Q版 · 出发",
     "desc": "官方 Fankit 社团表情",
-    "caption": "“行こう。”——手套戴好，眼神一凛。委员长要出发去处理麻烦了。"
+    "caption": "“行こう。”——手套戴好，眼神一凛。委员长要出发去处理麻烦了。",
+    "id": "hina-chibi-go",
+    "credit": "画师：にじはしそら（X：@sola_no_crayon）· 官方 Fankit",
+    "creditUrl": "https://x.com/sola_no_crayon"
   },
   {
     "category": "dress",
@@ -171,7 +213,10 @@
     "tag": "礼服",
     "title": "星空下的舞步",
     "desc": "礼服",
-    "caption": "她伸出手，裙摆像夜空一样铺开，笑容比光环更亮。"
+    "caption": "她伸出手，裙摆像夜空一样铺开，笑容比光环更亮。",
+    "id": "hina-dress-smile",
+    "credit": "画师：lushi_jin_up（bilibili）",
+    "creditUrl": "https://t.bilibili.com/893382652498804752"
   },
   {
     "category": "daily",
@@ -182,7 +227,10 @@
     "tag": "日常",
     "title": "睡衣日奈",
     "desc": "日常",
-    "caption": "坐在窗边发呆的日奈，难得没有制服，也没有紧急任务。"
+    "caption": "坐在窗边发呆的日奈，难得没有制服，也没有紧急任务。",
+    "id": "hina-pajama",
+    "credit": "画师：korkordraws（Pixiv）",
+    "creditUrl": "https://www.pixiv.net/artworks/129618695"
   },
   {
     "category": "portrait",
@@ -193,7 +241,10 @@
     "tag": "立绘",
     "title": "战术装备",
     "desc": "同人插画",
-    "caption": "黑色战术服、紫白长发与悬浮光环，利落得像一次夜间出动。"
+    "caption": "黑色战术服、紫白长发与悬浮光环，利落得像一次夜间出动。",
+    "id": "hina-tactical",
+    "credit": "画师：nekoya / nekodayo_22（Pixiv）",
+    "creditUrl": "https://www.pixiv.net/artworks/127962436"
   },
   {
     "category": "portrait",
@@ -203,8 +254,11 @@
     "alt": "日奈在战斗中持枪俯身，头顶紫色光环，身后有风纪袖章",
     "tag": "立绘",
     "title": "战场上的委员长",
-    "desc": "动画截图",
-    "caption": "持枪俯身、金色发饰与“风纪”袖章，战斗中的日奈依旧冷静。"
+    "desc": "同人插画",
+    "caption": "持枪俯身、金色发饰与“风纪”袖章，战斗中的日奈依旧冷静。",
+    "id": "hina-battle",
+    "credit": "画师：Dusk Ming（X：@dusk51026470249）",
+    "creditUrl": "https://twitter.com/dusk51026470249/status/1815659164527624482"
   },
   {
     "category": "portrait",
@@ -215,7 +269,10 @@
     "tag": "立绘",
     "title": "蒙娜丽日奈",
     "desc": "名画风格同人插画",
-    "caption": "似乎还原了某大师的经典之作，恬静中也蕴含着优雅！"
+    "caption": "似乎还原了某大师的经典之作，恬静中也蕴含着优雅！",
+    "id": "hina-uniform",
+    "credit": "画师：ayahosiyuki（Pixiv）",
+    "creditUrl": "https://www.pixiv.net/artworks/138516591"
   },
   {
     "category": "daily",
@@ -226,7 +283,10 @@
     "tag": "日常",
     "title": "樱花树下",
     "desc": "日常",
-    "caption": "是春天里难得的轻松时刻。"
+    "caption": "是春天里难得的轻松时刻。",
+    "id": "hina-sakura",
+    "credit": "画师：ayahosiyuki（Pixiv）",
+    "creditUrl": "https://www.pixiv.net/artworks/128960636"
   },
   {
     "category": "chibi",
@@ -237,179 +297,173 @@
     "tag": "Q版",
     "title": "Q版 · 猫耳小恶魔",
     "desc": "同人Q版",
-    "caption": "兽耳、尾巴和一副没睡醒的表情，是画师笔下的软萌日奈。"
+    "caption": "兽耳、尾巴和一副没睡醒的表情，是画师笔下的软萌日奈。",
+    "id": "hina-chibi-cat",
+    "credit": "作者与出处待核实（网络公开分享）",
+    "creditUrl": null
   }
 ];
 
   var grid = document.getElementById('galleryGrid');
   var countEl = document.getElementById('galleryCount');
-  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
-  var lightbox = document.getElementById('galleryLightbox');
-  if (!grid || !lightbox) return;
-
-  var lbImage = document.getElementById('lightboxImage');
-  var lbTitle = document.getElementById('lightboxTitle');
-  var lbDesc = document.getElementById('lightboxDesc');
-  var lbCount = document.getElementById('lightboxCount');
-  var btnPrev = document.getElementById('lightboxPrev');
-  var btnNext = document.getElementById('lightboxNext');
-  var btnClose = document.getElementById('lightboxClose');
+  var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  if (!grid) return;
 
   var filter = 'all';
   var visible = [];
-  var current = 0;
-  var lastTrigger = null;
 
-  function toneClass(category) {
-    if (category === 'chibi') return 'tone-light';
-    if (category === 'daily' || category === 'official') return 'tone-photo';
-    return 'tone-dark';
+  function normalizeFilter(value) {
+    if (!value || value === 'all') return 'all';
+    return ITEMS.some(function (item) { return item.category === value; }) ? value : 'all';
   }
 
-  function makeCard(item) {
+  function findItem(id) {
+    for (var i = 0; i < ITEMS.length; i++) {
+      if (ITEMS[i].id === id) return ITEMS[i];
+    }
+    return null;
+  }
+
+  function makeCard(item, index) {
+    var card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'gallery-card';
+    card.setAttribute('aria-label', '查看大图：' + item.title + '（' + item.credit + '）');
+    card.setAttribute('data-id', item.id);
+
     var figure = document.createElement('figure');
-    figure.className = 'gallery-card';
-    figure.setAttribute('data-category', item.category);
 
-    var button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'gallery-open ' + toneClass(item.category);
-    button.setAttribute('aria-label', '放大查看：' + item.title);
-
+    var thumb = document.createElement('div');
+    thumb.className = 'gallery-thumb';
     var img = document.createElement('img');
     img.src = item.src;
-    img.width = item.width;
-    img.height = item.height;
+    img.alt = item.alt || '';
+    img.width = item.width || 0;
+    img.height = item.height || 0;
     img.loading = 'lazy';
     img.decoding = 'async';
-    img.alt = item.alt;
-    button.appendChild(img);
-    button.addEventListener('click', function () {
-      openLightbox(visible.indexOf(item), button);
-    });
+    thumb.appendChild(img);
+
+    var plus = document.createElement('span');
+    plus.className = 'gallery-plus';
+    plus.setAttribute('aria-hidden', 'true');
+    plus.textContent = '+';
+    thumb.appendChild(plus);
 
     var meta = document.createElement('figcaption');
     meta.className = 'gallery-meta';
+
     var tag = document.createElement('span');
     tag.className = 'gallery-tag';
     tag.textContent = item.tag;
+    meta.appendChild(tag);
+
     var title = document.createElement('h3');
     title.textContent = item.title;
+    meta.appendChild(title);
+
     var desc = document.createElement('p');
     desc.textContent = item.desc;
-    meta.appendChild(tag);
-    meta.appendChild(title);
     meta.appendChild(desc);
 
-    figure.appendChild(button);
+    var credit = document.createElement('p');
+    credit.className = 'gallery-credit';
+    if (item.creditUrl) {
+      var link = document.createElement('a');
+      link.href = item.creditUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = item.credit;
+      credit.appendChild(link);
+    } else {
+      credit.textContent = item.credit;
+    }
+    meta.appendChild(credit);
+
+    figure.appendChild(thumb);
     figure.appendChild(meta);
-    return figure;
+    card.appendChild(figure);
+
+    card.addEventListener('click', function () {
+      openItem(index, card);
+    });
+    return card;
   }
 
-  function applyFilter(next) {
-    filter = next;
+  function updateUrl(photoId) {
+    try {
+      var url = new URL(window.location.href);
+      if (filter === 'all') url.searchParams.delete('category');
+      else url.searchParams.set('category', filter);
+      if (photoId) url.searchParams.set('photo', photoId);
+      else url.searchParams.delete('photo');
+      window.history.replaceState(null, '', url.toString());
+    } catch (err) { /* file:// 等环境忽略 */ }
+  }
+
+  function setFilter(value) {
+    filter = normalizeFilter(value);
     visible = ITEMS.filter(function (item) {
       return filter === 'all' || item.category === filter;
     });
 
-    var fragment = document.createDocumentFragment();
-    visible.forEach(function (item) {
-      fragment.appendChild(makeCard(item));
-    });
-    grid.replaceChildren(fragment);
-
-    if (countEl) countEl.textContent = '共 ' + visible.length + ' 张图片';
-    filterBtns.forEach(function (btn) {
+    filterButtons.forEach(function (btn) {
       var active = btn.getAttribute('data-filter') === filter;
       btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+
+    grid.innerHTML = '';
+    var fragment = document.createDocumentFragment();
+    visible.forEach(function (item, index) {
+      fragment.appendChild(makeCard(item, index));
+    });
+    grid.appendChild(fragment);
+
+    if (countEl) countEl.textContent = '共 ' + visible.length + ' 张图片';
   }
 
-  function padTwo(n) {
-    return n < 10 ? '0' + n : String(n);
-  }
-
-  function preloadAround(index) {
-    if (!visible.length) return;
-    [-1, 1].forEach(function (delta) {
-      var item = visible[(index + delta + visible.length) % visible.length];
-      if (item) {
-        var preload = new Image();
-        preload.src = item.src;
+  function openItem(index, trigger) {
+    if (!visible.length || !window.HinaLightbox) return;
+    var start = ((index % visible.length) + visible.length) % visible.length;
+    updateUrl(visible[start].id);
+    window.HinaLightbox.open(visible, start, {
+      trigger: trigger || null,
+      onChange: function (nextIndex) {
+        updateUrl(visible[nextIndex].id);
+      },
+      onClose: function () {
+        updateUrl(null);
       }
     });
   }
 
-  function renderLightbox() {
-    var item = visible[current];
-    if (!item) return;
-    lbImage.src = item.src;
-    lbImage.alt = item.alt;
-    lbImage.width = item.width;
-    lbImage.height = item.height;
-    lbTitle.textContent = item.title;
-    lbDesc.textContent = item.caption || item.desc;
-    lbCount.textContent = padTwo(current + 1) + ' / ' + padTwo(visible.length);
-    preloadAround(current);
-  }
-
-  function openLightbox(index, trigger) {
-    if (index < 0 || !visible.length) return;
-    current = index;
-    lastTrigger = trigger || null;
-    renderLightbox();
-    if (typeof lightbox.showModal === 'function') {
-      if (!lightbox.open) lightbox.showModal();
-    } else {
-      lightbox.setAttribute('open', '');
-    }
-    document.body.classList.add('is-lightbox-open');
-    if (btnClose) btnClose.focus();
-  }
-
-  function closeLightbox() {
-    if (typeof lightbox.close === 'function' && lightbox.open) lightbox.close();
-    else lightbox.removeAttribute('open');
-    document.body.classList.remove('is-lightbox-open');
-    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
-  }
-
-  function stepLightbox(delta) {
-    if (!lightbox.open || !visible.length) return;
-    current = (current + delta + visible.length) % visible.length;
-    renderLightbox();
-  }
-
-  filterBtns.forEach(function (btn) {
+  filterButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      applyFilter(btn.getAttribute('data-filter') || 'all');
+      setFilter(btn.getAttribute('data-filter'));
+      updateUrl(null);
     });
   });
 
-  if (btnPrev) btnPrev.addEventListener('click', function () { stepLightbox(-1); });
-  if (btnNext) btnNext.addEventListener('click', function () { stepLightbox(1); });
-  if (btnClose) btnClose.addEventListener('click', closeLightbox);
+  /* ---------- 初始化：支持 ?category= 与 ?photo= ---------- */
+  var params;
+  try { params = new URLSearchParams(window.location.search); }
+  catch (err) { params = null; }
 
-  lightbox.addEventListener('click', function (event) {
-    if (event.target === lightbox) closeLightbox();
-  });
+  var initialFilter = params ? normalizeFilter(params.get('category')) : 'all';
+  var photoId = params ? params.get('photo') : null;
+  var photoItem = photoId ? findItem(photoId) : null;
 
-  lightbox.addEventListener('close', function () {
-    document.body.classList.remove('is-lightbox-open');
-    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
-  });
-
-  document.addEventListener('keydown', function (event) {
-    if (!lightbox.open) return;
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      stepLightbox(-1);
-    } else if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      stepLightbox(1);
+  if (photoItem) {
+    setFilter(photoItem.category);
+    for (var i = 0; i < visible.length; i++) {
+      if (visible[i].id === photoItem.id) {
+        openItem(i, null);
+        break;
+      }
     }
-  });
-
-  applyFilter('all');
+  } else {
+    setFilter(initialFilter);
+    if (photoId) updateUrl(null);
+  }
 })();

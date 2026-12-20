@@ -15,12 +15,6 @@
   var kickerEl = carousel.querySelector('.hero-slide-kicker');
   var titleEl = carousel.querySelector('.hero-slide-title');
 
-  var lightbox = document.getElementById('heroLightbox');
-  var lightboxImg = document.getElementById('heroLightboxImg');
-  var lightboxTitle = document.getElementById('heroLightboxTitle');
-  var lightboxDesc = document.getElementById('heroLightboxDesc');
-  var lightboxClose = document.getElementById('heroLightboxClose');
-
   var current = 0;
   var INTERVAL = 4500;
   var timer = null;
@@ -87,25 +81,33 @@
     schedule();
   }
 
-  function openLightbox(index) {
-    if (!lightbox || !lightboxImg || typeof lightbox.showModal !== 'function') return;
-    var slide = slides[index];
-    var img = slide && slide.querySelector('img');
-    if (!img) return;
-
-    lightboxImg.src = img.currentSrc || img.src;
-    lightboxImg.alt = img.alt || '';
-    if (lightboxTitle) lightboxTitle.textContent = slide.getAttribute('data-title') || '';
-    if (lightboxDesc) lightboxDesc.textContent = slide.getAttribute('data-desc') || '';
-
-    lightboxOpen = true;
-    clearTimer();
-    document.body.classList.add('is-lightbox-open');
-    lightbox.showModal();
+  function heroItems() {
+    return slides.map(function (slide) {
+      var img = slide.querySelector('img');
+      return {
+        src: img ? (img.currentSrc || img.src) : '',
+        alt: img ? img.alt : '',
+        title: slide.getAttribute('data-title') || '',
+        desc: slide.getAttribute('data-desc') || '',
+        credit: '© NEXON Games / Yostar · 官方立绘'
+      };
+    });
   }
 
-  function closeLightbox() {
-    if (lightbox && lightbox.open) lightbox.close();
+  function openLightbox(index, trigger) {
+    if (!window.HinaLightbox) return;
+    lightboxOpen = true;
+    clearTimer();
+    window.HinaLightbox.open(heroItems(), index, {
+      trigger: trigger,
+      onChange: function (nextIndex) {
+        if (nextIndex !== current) render(nextIndex);
+      },
+      onClose: function () {
+        lightboxOpen = false;
+        schedule();
+      }
+    });
   }
 
   if (prevBtn) {
@@ -130,7 +132,7 @@
     if (button) {
       button.addEventListener('click', function () {
         if (i !== current) render(i);
-        openLightbox(i);
+        openLightbox(i, button);
       });
     }
   });
@@ -176,18 +178,6 @@
     if (document.hidden) clearTimer();
     else schedule();
   });
-
-  if (lightbox) {
-    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox) closeLightbox();
-    });
-    lightbox.addEventListener('close', function () {
-      lightboxOpen = false;
-      document.body.classList.remove('is-lightbox-open');
-      schedule();
-    });
-  }
 
   slides.forEach(function (slide) {
     var img = slide.querySelector('img');

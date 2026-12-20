@@ -33,10 +33,10 @@
           </ul>
         </nav>
 
-        <!-- 右上角音乐开关：仅保留开场语音与 Midnight Trip，点击图标暂停或继续 -->
+        <!-- 右上角音乐开关：默认静音，点击图标开启 / 暂停（首页首次播放开场语音，随后循环 Midnight Trip） -->
         <div class="bgm-player" id="bgmPlayer">
           <audio id="bgmAudio" src="audio/bgm/midnight-trip.mp3" loop preload="auto"></audio>
-          <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="true" aria-label="关闭背景音乐" title="背景音乐：Midnight Trip">
+          <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="false" aria-label="开启背景音乐" title="开启背景音乐：Midnight Trip（点击播放 / 暂停）">
             <svg class="bgm-note" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v10.6a4 4 0 1 0 2 3.4V7h4V3h-6Z"/></svg>
             <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>
           </button>
@@ -242,7 +242,7 @@
 
       <div class="footer-col">
         <h3>素材与声明</h3>
-        <p>本站为非商业学习作品，与 NEXON Games、Yostar、bilibili 等官方及发行方无关。角色、图片与音乐版权归原作者所有。图片素材来自 SchaleDB、Blue Archive 官方 Fankit、碧蓝档案 BWIKI 以及网络公开的日奈插画；音乐来自《蔚蓝档案》官方原声，仅用于学习与展示。</p>
+        <p>本站为非商业学习作品，与 NEXON Games、Yostar、bilibili 等官方及发行方无关。角色、图片与音乐版权归原作者所有。官方立绘与 CG 来自 SchaleDB、Blue Archive 官方 Fankit 与碧蓝档案 BWIKI；同人插画版权归各画师所有，署名为网络检索结果，如有疏漏或错误欢迎指出。音乐来自《蔚蓝档案》官方原声，仅用于学习与展示。</p>
       </div>
     </div>
 

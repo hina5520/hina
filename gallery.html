@@ -33,10 +33,10 @@
           </ul>
         </nav>
 
-        <!-- 右上角音乐开关：仅保留开场语音与 Midnight Trip，点击图标暂停或继续 -->
+        <!-- 右上角音乐开关：默认静音，点击图标开启 / 暂停（首页首次播放开场语音，随后循环 Midnight Trip） -->
         <div class="bgm-player" id="bgmPlayer">
           <audio id="bgmAudio" src="audio/bgm/midnight-trip.mp3" loop preload="auto"></audio>
-          <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="true" aria-label="关闭背景音乐" title="背景音乐：Midnight Trip">
+          <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="false" aria-label="开启背景音乐" title="开启背景音乐：Midnight Trip（点击播放 / 暂停）">
             <svg class="bgm-note" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v10.6a4 4 0 1 0 2 3.4V7h4V3h-6Z"/></svg>
             <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>
           </button>
@@ -60,7 +60,7 @@
         <div class="section-head">
           <p class="eyebrow">图片分类</p>
           <h2 class="section-title" id="gallery-title">日奈的美图（持续更新中）</h2>
-          <p class="section-lead">按分类挑一挑喜欢的图片吧，点击任意一张即可查看大图。</p>
+          <p class="section-lead">按分类挑一挑喜欢的图片吧，点击任意一张即可查看大图；每张图片下方标注了画师与出处。</p>
         </div>
 
         <div class="gallery-toolbar">
@@ -77,31 +77,17 @@
         </div>
 
         <!-- 图片列表由 js/gallery.js 根据数据生成 -->
-        <div class="gallery-grid" id="galleryGrid"></div>
+        <div class="gallery-grid" id="galleryGrid" aria-label="图片列表"></div>
 
         <noscript>
           <p class="gallery-noscript">浏览和筛选图库需要启用 JavaScript，请在浏览器设置中允许本站脚本后刷新页面。</p>
         </noscript>
 
-        <p class="gallery-note">图片版权归 NEXON Games / Yostar 及原作者所有，本站仅作非商业学习展示。Q 版「出发」来自《蔚蓝档案》官方 Fankit，其余插画来自网络公开分享，版权归原作者所有。</p>
+        <p class="gallery-note">图片版权归 NEXON Games / Yostar 及各画师所有，本站仅作非商业学习展示。图片下方已尽力标注画师与出处链接；暂时未能确认出处的图片标注为“待核实”，如您是作者或发现署名有误，欢迎联系更正。</p>
       </div>
     </section>
   </main>
 
-  <!-- 大图预览：原生 dialog，由 js/gallery.js 控制 -->
-  <dialog class="gallery-lightbox" id="galleryLightbox" aria-labelledby="lightboxTitle">
-    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭大图" title="关闭">×</button>
-    <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" type="button" aria-label="上一张" title="上一张（←）">‹</button>
-    <figure class="lightbox-figure">
-      <img id="lightboxImage" alt="">
-      <figcaption class="lightbox-caption">
-        <span class="lightbox-count" id="lightboxCount"></span>
-        <h3 id="lightboxTitle"></h3>
-        <p id="lightboxDesc"></p>
-      </figcaption>
-    </figure>
-    <button class="lightbox-arrow lightbox-next" id="lightboxNext" type="button" aria-label="下一张" title="下一张（→）">›</button>
-  </dialog>
 
   <footer class="site-footer">
     <div class="container footer-grid">
@@ -127,7 +113,7 @@
 
       <div class="footer-col">
         <h3>素材与声明</h3>
-        <p>本站为非商业学习作品，与 NEXON Games、Yostar、bilibili 等官方及发行方无关。角色、图片与音乐版权归原作者所有。图片素材来自 SchaleDB、Blue Archive 官方 Fankit、碧蓝档案 BWIKI 以及网络公开的日奈插画；音乐来自《蔚蓝档案》官方原声，仅用于学习与展示。</p>
+        <p>本站为非商业学习作品，与 NEXON Games、Yostar、bilibili 等官方及发行方无关。角色、图片与音乐版权归原作者所有。官方立绘与 CG 来自 SchaleDB、Blue Archive 官方 Fankit 与碧蓝档案 BWIKI；同人插画版权归各画师所有，署名为网络检索结果，如有疏漏或错误欢迎指出。音乐来自《蔚蓝档案》官方原声，仅用于学习与展示。</p>
       </div>
     </div>
 
@@ -138,6 +124,7 @@
   </footer>
 
   <a class="back-to-top" href="#top" aria-label="回到页面顶部">↑</a>
+  <script src="js/lightbox.js"></script>
   <script src="js/music-player.js"></script>
   <script src="js/gallery.js"></script>
 </body>

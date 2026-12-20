@@ -1,0 +1,14 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local test and browser artifacts
+node_modules/
+*.log
+.edge-profile*/
+screen*.png
+shots/
+hina-bgm-download/

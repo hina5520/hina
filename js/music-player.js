@@ -1,9 +1,9 @@
 /* ==========================================================================
    HINA ARCHIVE · 背景音乐
-   - 首页首次进入：先播放开场语音「ブルーアーカイブ。」，结束后循环播放 Midnight Trip；
-   - 故事背景 / 日奈图库页：直接播放 Midnight Trip；跨页面保持进度与暂停状态；
-   - 右上角音乐图标：点击关闭 / 开启声音；
-   - 若浏览器拦截自动播放，会在用户第一次点击或按键后恢复。
+   - 默认静音：在用户主动点击右上角音乐按钮之前，不会自动播放任何声音；
+   - 首页第一次开启：先播放开场语音「ブルーアーカイブ。」，结束后循环播放 Midnight Trip；
+   - 故事背景 / 日奈图库页开启：直接播放 Midnight Trip；
+   - 用户开启后跨页面保持曲目与进度；右上角图标随时开启 / 暂停。
    ========================================================================== */
 (function () {
   'use strict';
@@ -23,33 +23,9 @@
   bgm.volume = 0.55;
   if (opening) opening.volume = 1;
 
-  var activeKind = null; // 'intro' | 'bgm'
+  var activeKind = null; // 'intro' | 'bgm' | null
   var introDone = !opening;
-  var blocked = false;
-  var gestureInstalled = false;
   var lastSavedAt = 0;
-  var audioHint = null;
-
-  function getAudioHint() {
-    if (audioHint) return audioHint;
-    audioHint = document.createElement('p');
-    audioHint.className = 'audio-hint';
-    audioHint.id = 'audioHint';
-    audioHint.setAttribute('role', 'status');
-    audioHint.setAttribute('aria-live', 'polite');
-    audioHint.textContent = '点击页面任意位置或右上角音乐按钮开启声音';
-    audioHint.hidden = true;
-    document.body.appendChild(audioHint);
-    return audioHint;
-  }
-
-  function showAudioHint() {
-    getAudioHint().hidden = false;
-  }
-
-  function hideAudioHint() {
-    if (audioHint) audioHint.hidden = true;
-  }
 
   function activeAudio() {
     if (activeKind === 'intro' && opening) return opening;
@@ -65,7 +41,6 @@
   function updateUI() {
     var playing = isPlaying();
     player.classList.toggle('is-playing', playing);
-    player.classList.toggle('needs-gesture', blocked);
     if (toggle) {
       var label = playing ? '关闭背景音乐' : '开启背景音乐';
       toggle.setAttribute('aria-pressed', String(playing));
@@ -78,7 +53,11 @@
   function saveStateNow() {
     try {
       var a = activeAudio();
-      if (!a) return;
+      if (!a) {
+        sessionStorage.removeItem(STATE_KEY);
+        lastSavedAt = Date.now();
+        return;
+      }
       sessionStorage.setItem(STATE_KEY, JSON.stringify({
         kind: activeKind,
         introDone: introDone,
@@ -105,77 +84,19 @@
     }
   }
 
-  /* ---------- 自动播放被拦截时的兜底 ---------- */
-  function handlePlayError(err) {
-    if (err && err.name === 'AbortError') return;
-    if (err && err.name === 'NotAllowedError') {
-      blocked = true;
-      installGestureListeners();
-      updateUI();
-      showAudioHint();
-      return;
-    }
+  function handlePlayError() {
     updateUI();
-  }
-
-  function onFirstGesture(e) {
-    if (e.target && e.target.closest && e.target.closest('#bgmPlayer')) return;
-    removeGestureListeners();
-    resumeBlocked();
-  }
-
-  function onFirstKey(e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.target && e.target.closest && e.target.closest('#bgmPlayer')) return;
-    removeGestureListeners();
-    resumeBlocked();
-  }
-
-  function installGestureListeners() {
-    if (gestureInstalled) return;
-    gestureInstalled = true;
-    document.addEventListener('pointerdown', onFirstGesture, true);
-    document.addEventListener('keydown', onFirstKey, true);
-  }
-
-  function removeGestureListeners() {
-    if (!gestureInstalled) return;
-    gestureInstalled = false;
-    document.removeEventListener('pointerdown', onFirstGesture, true);
-    document.removeEventListener('keydown', onFirstKey, true);
-  }
-
-  function resumeBlocked() {
-    blocked = false;
-    removeGestureListeners();
-    if (activeKind === 'intro' && opening && !introDone) {
-      if (opening.paused) playOpening();
-      else onIntroPlaying();
-    } else if (activeKind === 'bgm') {
-      if (bgm.paused) playBgm();
-      else onBgmPlaying();
-    } else if (opening && !introDone) {
-      startIntro();
-    } else {
-      startBgm(0);
-    }
   }
 
   /* ---------- 播放控制 ---------- */
   function onIntroPlaying() {
     if (activeKind !== 'intro') return;
-    blocked = false;
-    removeGestureListeners();
-    hideAudioHint();
     updateUI();
     saveStateNow();
   }
 
   function onBgmPlaying() {
     if (activeKind !== 'bgm') return;
-    blocked = false;
-    removeGestureListeners();
-    hideAudioHint();
     updateUI();
     saveStateNow();
   }
@@ -186,7 +107,7 @@
     try {
       var p = opening.play();
       if (p && p.then) p.then(onIntroPlaying).catch(handlePlayError);
-    } catch (err) { handlePlayError(err); }
+    } catch (err) { handlePlayError(); }
   }
 
   function startIntro() {
@@ -202,7 +123,7 @@
     try {
       var p = bgm.play();
       if (p && p.then) p.then(onBgmPlaying).catch(handlePlayError);
-    } catch (err) { handlePlayError(err); }
+    } catch (err) { handlePlayError(); }
   }
 
   function startBgm(time) {
@@ -227,7 +148,6 @@
   }
 
   function togglePlayback() {
-    if (blocked) { resumeBlocked(); return; }
     if (activeKind === 'intro' && opening && !introDone) {
       if (opening.paused) {
         playOpening();
@@ -286,7 +206,7 @@
     if (document.visibilityState === 'hidden') saveStateNow();
   });
 
-  /* ---------- 初始化 ---------- */
+  /* ---------- 初始化（恢复同一次会话中的进度；不主动出声） ---------- */
   var saved = readState();
 
   function restoreTimeOn(audio, time, callback) {
@@ -314,18 +234,32 @@
       if (saved.playing) playBgm();
       else updateUI();
     });
-  } else if (saved && saved.kind === 'intro' && !saved.introDone && opening) {
-    activeKind = 'intro';
-    introDone = false;
-    restoreTimeOn(opening, saved.time, function () {
-      if (saved.playing) playOpening();
+  } else if (saved && saved.kind === 'intro' && !saved.introDone) {
+    if (!opening) {
+      introDone = true;
+      activeKind = 'bgm';
+      restoreTimeOn(bgm, 0, function () {
+        if (saved.playing) playBgm();
+        else updateUI();
+      });
+    } else {
+      activeKind = 'intro';
+      introDone = false;
+      restoreTimeOn(opening, saved.time, function () {
+        if (saved.playing) playOpening();
+        else updateUI();
+      });
+    }
+  } else if (saved && saved.kind === 'intro' && saved.introDone) {
+    introDone = true;
+    activeKind = 'bgm';
+    restoreTimeOn(bgm, saved.time, function () {
+      if (saved.playing) playBgm();
       else updateUI();
     });
-  } else if (opening && !introDone) {
-    startIntro();
   } else {
-    startBgm(0);
+    activeKind = null;
+    introDone = !opening;
+    updateUI();
   }
-
-  updateUI();
 })();
