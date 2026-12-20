@@ -1,0 +1,14 @@
+Assets notice / 素材声明
+
+The MIT License in LICENSE applies only to the website source code
+(HTML, CSS, and JavaScript) in this repository.
+
+Images, audio, character designs, and other Blue Archive related materials
+are copyright of NEXON Games / Yostar and their respective original authors.
+They are NOT covered by the MIT License and are included solely for
+non-commercial educational and showcase purposes.
+
+Official illustrations and CG come from SchaleDB, the Blue Archive official
+Fankit and BWIKI. Fan illustrations are credited in js/gallery.js and README.md.
+If you are a rights holder and want a work corrected or removed, please open
+an issue in this repository.

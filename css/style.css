@@ -1342,6 +1342,10 @@ input {
   gap: 18px;
 }
 
+main:focus {
+  outline: none;
+}
+
 .gallery-card {
   display: flex;
   flex-direction: column;
@@ -1354,7 +1358,6 @@ input {
   color: inherit;
   font: inherit;
   text-align: left;
-  cursor: zoom-in;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -1363,9 +1366,24 @@ input {
   box-shadow: 0 8px 22px rgba(74, 49, 116, 0.1);
 }
 
-.gallery-card:focus-visible {
+.gallery-figure {
+  margin: 0;
+}
+
+.gallery-card-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: zoom-in;
+}
+
+.gallery-card-button:focus-visible {
   outline: 2px solid var(--purple);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .gallery-thumb {

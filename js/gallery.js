@@ -304,166 +304,178 @@
   }
 ];
 
-  var grid = document.getElementById('galleryGrid');
-  var countEl = document.getElementById('galleryCount');
-  var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
-  if (!grid) return;
+  function initGallery() {
+    var grid = document.getElementById('galleryGrid');
+    if (!grid) return;
+    var countEl = document.getElementById('galleryCount');
+    var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
 
-  var filter = 'all';
-  var visible = [];
+    var filter = 'all';
+    var visible = [];
 
-  function normalizeFilter(value) {
-    if (!value || value === 'all') return 'all';
-    return ITEMS.some(function (item) { return item.category === value; }) ? value : 'all';
-  }
-
-  function findItem(id) {
-    for (var i = 0; i < ITEMS.length; i++) {
-      if (ITEMS[i].id === id) return ITEMS[i];
+    function normalizeFilter(value) {
+      if (!value || value === 'all') return 'all';
+      return ITEMS.some(function (item) { return item.category === value; }) ? value : 'all';
     }
-    return null;
-  }
 
-  function makeCard(item, index) {
-    var card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'gallery-card';
-    card.setAttribute('aria-label', '查看大图：' + item.title + '（' + item.credit + '）');
-    card.setAttribute('data-id', item.id);
-
-    var figure = document.createElement('figure');
-
-    var thumb = document.createElement('div');
-    thumb.className = 'gallery-thumb';
-    var img = document.createElement('img');
-    img.src = item.src;
-    img.alt = item.alt || '';
-    img.width = item.width || 0;
-    img.height = item.height || 0;
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    thumb.appendChild(img);
-
-    var plus = document.createElement('span');
-    plus.className = 'gallery-plus';
-    plus.setAttribute('aria-hidden', 'true');
-    plus.textContent = '+';
-    thumb.appendChild(plus);
-
-    var meta = document.createElement('figcaption');
-    meta.className = 'gallery-meta';
-
-    var tag = document.createElement('span');
-    tag.className = 'gallery-tag';
-    tag.textContent = item.tag;
-    meta.appendChild(tag);
-
-    var title = document.createElement('h3');
-    title.textContent = item.title;
-    meta.appendChild(title);
-
-    var desc = document.createElement('p');
-    desc.textContent = item.desc;
-    meta.appendChild(desc);
-
-    var credit = document.createElement('p');
-    credit.className = 'gallery-credit';
-    if (item.creditUrl) {
-      var link = document.createElement('a');
-      link.href = item.creditUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = item.credit;
-      credit.appendChild(link);
-    } else {
-      credit.textContent = item.credit;
+    function findItem(id) {
+      for (var i = 0; i < ITEMS.length; i++) {
+        if (ITEMS[i].id === id) return ITEMS[i];
+      }
+      return null;
     }
-    meta.appendChild(credit);
 
-    figure.appendChild(thumb);
-    figure.appendChild(meta);
-    card.appendChild(figure);
+    function makeCard(item, index) {
+      var card = document.createElement('article');
+      card.className = 'gallery-card';
+      card.setAttribute('data-id', item.id);
 
-    card.addEventListener('click', function () {
-      openItem(index, card);
-    });
-    return card;
-  }
+      var figure = document.createElement('figure');
+      figure.className = 'gallery-figure';
 
-  function updateUrl(photoId) {
-    try {
-      var url = new URL(window.location.href);
-      if (filter === 'all') url.searchParams.delete('category');
-      else url.searchParams.set('category', filter);
-      if (photoId) url.searchParams.set('photo', photoId);
-      else url.searchParams.delete('photo');
-      window.history.replaceState(null, '', url.toString());
-    } catch (err) { /* file:// 等环境忽略 */ }
-  }
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'gallery-card-button';
+      button.setAttribute('aria-label', '查看大图：' + item.title + '（' + item.credit + '）');
+      button.addEventListener('click', function () {
+        openItem(index, button);
+      });
 
-  function setFilter(value) {
-    filter = normalizeFilter(value);
-    visible = ITEMS.filter(function (item) {
-      return filter === 'all' || item.category === filter;
-    });
+      var thumb = document.createElement('span');
+      thumb.className = 'gallery-thumb';
+      var img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.alt || '';
+      img.width = item.width || 0;
+      img.height = item.height || 0;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      thumb.appendChild(img);
+
+      var plus = document.createElement('span');
+      plus.className = 'gallery-plus';
+      plus.setAttribute('aria-hidden', 'true');
+      plus.textContent = '+';
+      thumb.appendChild(plus);
+      button.appendChild(thumb);
+
+      var meta = document.createElement('figcaption');
+      meta.className = 'gallery-meta';
+
+      var tag = document.createElement('span');
+      tag.className = 'gallery-tag';
+      tag.textContent = item.tag;
+      meta.appendChild(tag);
+
+      var title = document.createElement('h3');
+      title.textContent = item.title;
+      meta.appendChild(title);
+
+      var desc = document.createElement('p');
+      desc.textContent = item.desc;
+      meta.appendChild(desc);
+
+      var credit = document.createElement('p');
+      credit.className = 'gallery-credit';
+      if (item.creditUrl) {
+        var link = document.createElement('a');
+        link.href = item.creditUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = item.credit;
+        credit.appendChild(link);
+      } else {
+        credit.textContent = item.credit;
+      }
+      meta.appendChild(credit);
+
+      figure.appendChild(button);
+      figure.appendChild(meta);
+      card.appendChild(figure);
+      return card;
+    }
+
+    function updateUrl(photoId) {
+      try {
+        /* 仅在图库页自身更新查询参数，避免页内切换/关闭弹窗时改写到其它页面 */
+        if (!/(?:^|\/)gallery\.html$/.test(window.location.pathname)) return;
+        var url = new URL(window.location.href);
+        if (filter === 'all') url.searchParams.delete('category');
+        else url.searchParams.set('category', filter);
+        if (photoId) url.searchParams.set('photo', photoId);
+        else url.searchParams.delete('photo');
+        window.history.replaceState(null, '', url.toString());
+      } catch (err) { /* file:// 等环境忽略 */ }
+    }
+
+    function setFilter(value) {
+      filter = normalizeFilter(value);
+      visible = ITEMS.filter(function (item) {
+        return filter === 'all' || item.category === filter;
+      });
+
+      filterButtons.forEach(function (btn) {
+        var active = btn.getAttribute('data-filter') === filter;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      grid.innerHTML = '';
+      var fragment = document.createDocumentFragment();
+      visible.forEach(function (item, index) {
+        fragment.appendChild(makeCard(item, index));
+      });
+      grid.appendChild(fragment);
+
+      if (countEl) countEl.textContent = '共 ' + visible.length + ' 张图片';
+    }
+
+    function openItem(index, trigger) {
+      if (!visible.length || !window.HinaLightbox) return;
+      var start = ((index % visible.length) + visible.length) % visible.length;
+      updateUrl(visible[start].id);
+      window.HinaLightbox.open(visible, start, {
+        trigger: trigger || null,
+        onChange: function (nextIndex) {
+          updateUrl(visible[nextIndex].id);
+        },
+        onClose: function () {
+          updateUrl(null);
+        }
+      });
+    }
 
     filterButtons.forEach(function (btn) {
-      var active = btn.getAttribute('data-filter') === filter;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-
-    grid.innerHTML = '';
-    var fragment = document.createDocumentFragment();
-    visible.forEach(function (item, index) {
-      fragment.appendChild(makeCard(item, index));
-    });
-    grid.appendChild(fragment);
-
-    if (countEl) countEl.textContent = '共 ' + visible.length + ' 张图片';
-  }
-
-  function openItem(index, trigger) {
-    if (!visible.length || !window.HinaLightbox) return;
-    var start = ((index % visible.length) + visible.length) % visible.length;
-    updateUrl(visible[start].id);
-    window.HinaLightbox.open(visible, start, {
-      trigger: trigger || null,
-      onChange: function (nextIndex) {
-        updateUrl(visible[nextIndex].id);
-      },
-      onClose: function () {
+      btn.addEventListener('click', function () {
+        setFilter(btn.getAttribute('data-filter'));
         updateUrl(null);
-      }
+      });
     });
-  }
 
-  filterButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      setFilter(btn.getAttribute('data-filter'));
-      updateUrl(null);
-    });
-  });
+    /* ---------- 初始化：支持 ?category= 与 ?photo=；?photo= 直达时保持“全部”列表 ---------- */
+    var params;
+    try { params = new URLSearchParams(window.location.search); }
+    catch (err) { params = null; }
 
-  /* ---------- 初始化：支持 ?category= 与 ?photo= ---------- */
-  var params;
-  try { params = new URLSearchParams(window.location.search); }
-  catch (err) { params = null; }
+    var initialFilter = params ? normalizeFilter(params.get('category')) : 'all';
+    var photoId = params ? params.get('photo') : null;
+    var photoItem = photoId ? findItem(photoId) : null;
 
-  var initialFilter = params ? normalizeFilter(params.get('category')) : 'all';
-  var photoId = params ? params.get('photo') : null;
-  var photoItem = photoId ? findItem(photoId) : null;
-
-  if (photoItem) {
-    setFilter(photoItem.category);
-    for (var i = 0; i < visible.length; i++) {
-      if (visible[i].id === photoItem.id) {
-        openItem(i, null);
-        break;
+    if (photoItem) {
+      setFilter('all');
+      for (var i = 0; i < visible.length; i++) {
+        if (visible[i].id === photoItem.id) {
+          openItem(i, null);
+          break;
+        }
       }
+    } else {
+      setFilter(initialFilter);
+      if (photoId) updateUrl(null);
     }
-  } else {
-    setFilter(initialFilter);
-    if (photoId) updateUrl(null);
   }
+
+  window.HinaGallery = { init: initGallery };
+  initGallery();
+  document.addEventListener('hina:pagechange', initGallery);
 })();

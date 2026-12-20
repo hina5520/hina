@@ -12,7 +12,7 @@
   <a class="skip-link" href="#main">跳到主要内容</a>
 
   <!-- 开场语音：进入首页时播放空崎日奈的标题语音「Blue Archive.」 -->
-  <audio class="opening-voice" id="openingVoice" src="audio/hina-title.ogg" preload="auto"></audio>
+  <audio class="opening-voice" id="openingVoice" src="audio/hina-title.ogg" preload="none"></audio>
 
   <!-- 网站头部：品牌与主导航 -->
   <header class="site-header">
@@ -39,7 +39,7 @@
 
         <!-- 右上角音乐开关：默认静音，点击图标开启 / 暂停（首页首次播放开场语音，随后循环 Midnight Trip） -->
         <div class="bgm-player" id="bgmPlayer">
-          <audio id="bgmAudio" src="audio/bgm/midnight-trip.mp3" loop preload="auto"></audio>
+          <audio id="bgmAudio" src="audio/bgm/midnight-trip.mp3" loop preload="none"></audio>
           <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="false" aria-label="开启背景音乐" title="开启背景音乐：Midnight Trip（点击播放 / 暂停）">
             <svg class="bgm-note" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v10.6a4 4 0 1 0 2 3.4V7h4V3h-6Z"/></svg>
             <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -182,7 +182,7 @@
         <div class="pose-grid">
           <article class="pose-card">
             <div class="pose-media">
-              <img src="images/hina-hero.webp" width="830" height="927" loading="lazy" alt="日奈身穿风纪委员会制服的立绘">
+              <img src="images/hina-portrait.webp" width="1400" height="927" loading="lazy" alt="日奈身穿风纪委员会制服的立绘">
             </div>
             <div class="pose-body">
               <span class="pose-tag">01 · 日常</span>
@@ -437,5 +437,7 @@
   <script src="js/lightbox.js"></script>
   <script src="js/music-player.js"></script>
   <script src="js/hero-carousel.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/router.js"></script>
 </body>
 </html>

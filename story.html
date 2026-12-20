@@ -35,7 +35,7 @@
 
         <!-- 右上角音乐开关：默认静音，点击图标开启 / 暂停（首页首次播放开场语音，随后循环 Midnight Trip） -->
         <div class="bgm-player" id="bgmPlayer">
-          <audio id="bgmAudio" src="audio/bgm/midnight-trip.mp3" loop preload="auto"></audio>
+          <audio id="bgmAudio" src="audio/bgm/midnight-trip.mp3" loop preload="none"></audio>
           <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="false" aria-label="开启背景音乐" title="开启背景音乐：Midnight Trip（点击播放 / 暂停）">
             <svg class="bgm-note" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v10.6a4 4 0 1 0 2 3.4V7h4V3h-6Z"/></svg>
             <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -253,6 +253,10 @@
   </footer>
 
   <a class="back-to-top" href="#top" aria-label="回到页面顶部">↑</a>
+  <script src="js/lightbox.js"></script>
   <script src="js/music-player.js"></script>
+  <script src="js/hero-carousel.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/router.js"></script>
 </body>
 </html>

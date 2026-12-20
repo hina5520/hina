@@ -104,7 +104,7 @@
     else imgEl.removeAttribute('height');
 
     if (titleEl) titleEl.textContent = item.title || '';
-    if (descEl) descEl.textContent = item.desc || '';
+    if (descEl) descEl.textContent = item.caption || item.desc || '';
     if (creditEl) {
       creditEl.textContent = '';
       if (item.credit) {

@@ -19,7 +19,7 @@
 
   if (!bgm.getAttribute('src')) bgm.setAttribute('src', BGM_FILE);
   bgm.loop = true;
-  bgm.preload = 'auto';
+  /* 预加载交给 HTML 的 preload="none"：默认静音时不提前下载音频 */
   bgm.volume = 0.55;
   if (opening) opening.volume = 1;
 
