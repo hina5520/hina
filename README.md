@@ -4,6 +4,8 @@
 
 本站是纯静态网站，使用原生 **HTML + CSS + JavaScript** 编写，不依赖任何框架、第三方库、构建工具或后端服务，直接打开 `index.html` 即可浏览。
 
+**在线预览：** [https://hina5520.github.io/hina/](https://hina5520.github.io/hina/)
+
 ## 一、快速开始
 
 1. 直接双击 `index.html`（推荐 Microsoft Edge 或 Chrome）。
@@ -17,9 +19,11 @@
 
 > 如果下载的是压缩包，请先完整解压后再打开 `index.html`。在压缩包预览中直接双击会导致 `css/`、`js/`、`images/`、`audio/` 无法加载。
 
-### 部署到 GitHub Pages（可选）
+### 在线地址与部署
 
-仓库首页已按 GitHub Pages 根路径要求组织。推送到 `main` 分支后，在仓库 **Settings → Pages** 中选择 **Deploy from a branch**，分支选 `main`、目录选 `/ (root)`，保存后等待构建即可通过 `https://<用户名>.github.io/hina/` 访问。
+- 在线预览：[https://hina5520.github.io/hina/](https://hina5520.github.io/hina/)
+- 仓库已启用 GitHub Pages（`main` 分支根目录），推送到 `main` 后会自动部署。
+- 如需在另一个仓库部署：进入 **Settings → Pages**，选择 **Deploy from a branch**，分支选 `main`、目录选 `/ (root)` 即可。
 
 ## 二、页面一览
 
