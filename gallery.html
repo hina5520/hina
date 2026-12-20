@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日奈图库｜HINA ARCHIVE</title>
+  <meta name="description" content="空崎日奈图库：默认立绘、礼服、泳装、官方夏日插画、日常回忆与Q版表情，支持分类筛选和大图查看。">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="日奈档案首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>HINA ARCHIVE</strong>
+          <small>空崎日奈角色资讯站</small>
+        </span>
+      </a>
+      <figure class="header-sensei">
+        <img src="images/sensei-doodle.png" width="388" height="597" alt="sensei 红色简笔立绘">
+        <figcaption>~♬ ~☆sensei立绘☆~♬ ~</figcaption>
+      </figure>
+      <div class="header-tools">
+        <nav class="main-nav" aria-label="主导航">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="story.html">故事背景</a></li>
+            <li><a class="is-active" href="gallery.html" aria-current="page">日奈图库</a></li>
+          </ul>
+        </nav>
+
+        <!-- 右上角音乐开关：仅保留开场语音与 Midnight Trip，点击图标暂停或继续 -->
+        <div class="bgm-player" id="bgmPlayer">
+          <audio id="bgmAudio" src="audio/bgm/midnight-trip.mp3" loop preload="auto"></audio>
+          <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="true" aria-label="关闭背景音乐" title="背景音乐：Midnight Trip">
+            <svg class="bgm-note" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v10.6a4 4 0 1 0 2 3.4V7h4V3h-6Z"/></svg>
+            <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 页面横幅 -->
+    <section class="page-hero gallery-page" aria-labelledby="page-title">
+      <div class="container page-hero-inner">
+        <p class="eyebrow">日奈图库</p>
+        <h1 id="page-title">把每一面的日奈，<br>都好好收藏</h1>
+        <p>这里收藏了日奈的立绘、礼服、泳装、日常插画和 Q 版表情。点击任意图片可以放大查看，大图里能切换上一张、下一张，也可以用键盘方向键和 Esc 操作。</p>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">图片分类</p>
+          <h2 class="section-title" id="gallery-title">日奈的美图（持续更新中）</h2>
+          <p class="section-lead">按分类挑一挑喜欢的图片吧，点击任意一张即可查看大图。</p>
+        </div>
+
+        <div class="gallery-toolbar">
+          <div class="filter-group" role="group" aria-label="图片分类筛选">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="filter-btn" type="button" data-filter="portrait" aria-pressed="false">立绘</button>
+            <button class="filter-btn" type="button" data-filter="dress" aria-pressed="false">礼服</button>
+            <button class="filter-btn" type="button" data-filter="swimsuit" aria-pressed="false">泳装</button>
+            <button class="filter-btn" type="button" data-filter="official" aria-pressed="false">官方插画</button>
+            <button class="filter-btn" type="button" data-filter="daily" aria-pressed="false">日常</button>
+            <button class="filter-btn" type="button" data-filter="chibi" aria-pressed="false">Q版</button>
+          </div>
+          <p class="gallery-count" id="galleryCount" aria-live="polite">共 21 张图片</p>
+        </div>
+
+        <!-- 图片列表由 js/gallery.js 根据数据生成 -->
+        <div class="gallery-grid" id="galleryGrid"></div>
+
+        <noscript>
+          <p class="gallery-noscript">浏览和筛选图库需要启用 JavaScript，请在浏览器设置中允许本站脚本后刷新页面。</p>
+        </noscript>
+
+        <p class="gallery-note">图片版权归 NEXON Games / Yostar 及原作者所有，本站仅作非商业学习展示。Q 版「出发」来自《蔚蓝档案》官方 Fankit，其余插画来自网络公开分享，版权归原作者所有。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 大图预览：原生 dialog，由 js/gallery.js 控制 -->
+  <dialog class="gallery-lightbox" id="galleryLightbox" aria-labelledby="lightboxTitle">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭大图" title="关闭">×</button>
+    <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" type="button" aria-label="上一张" title="上一张（←）">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImage" alt="">
+      <figcaption class="lightbox-caption">
+        <span class="lightbox-count" id="lightboxCount"></span>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </figcaption>
+    </figure>
+    <button class="lightbox-arrow lightbox-next" id="lightboxNext" type="button" aria-label="下一张" title="下一张（→）">›</button>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="回到日奈档案首页">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <strong>HINA ARCHIVE</strong>
+            <small>空崎日奈角色资讯站</small>
+          </span>
+        </a>
+        <img class="footer-sensei" src="images/sensei-thumb-black.png" width="189" height="177" alt="老师竖起大拇指的简笔涂鸦">
+      </div>
+
+      <div class="footer-col">
+        <h3>快速导航</h3>
+        <ul class="footer-nav">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="story.html">故事背景</a></li>
+          <li><a href="gallery.html">日奈图库</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>素材与声明</h3>
+        <p>本站为非商业学习作品，与 NEXON Games、Yostar、bilibili 等官方及发行方无关。角色、图片与音乐版权归原作者所有。图片素材来自 SchaleDB、Blue Archive 官方 Fankit、碧蓝档案 BWIKI 以及网络公开的日奈插画；音乐来自《蔚蓝档案》官方原声，仅用于学习与展示。</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 HINA ARCHIVE</span>
+      <span>Made by Sakura</span>
+    </div>
+  </footer>
+
+  <a class="back-to-top" href="#top" aria-label="回到页面顶部">↑</a>
+  <script src="js/music-player.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>
